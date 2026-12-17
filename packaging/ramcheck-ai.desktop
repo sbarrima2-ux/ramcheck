@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=RAMCheck AI
+Comment=Hardware analyzer, local AI model recommender, and benchmark studio
+Exec=ramcheck-ui
+Terminal=false
+Type=Application
+Categories=Utility;Development;Science;
+Keywords=AI;LLM;Hardware;Benchmark;RAM;VRAM;

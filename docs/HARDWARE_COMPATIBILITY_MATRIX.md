@@ -1,0 +1,11 @@
+# Hardware Compatibility Matrix (v0.2.0)
+
+| Platform / Hardware Target | CPU / ISA Detection | GPU / Accelerator Detection | Memory / Unified / VRAM | Storage / Power / VM | Verification Basis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **macOS Apple Silicon (M1–M4+)** | `machdep.cpu.brand_string`, P/L cores, `NEON`, `DOTPROD`, `FP16`, `BF16`, `I8MM`, `AMX` | `system_profiler` + `ioreg AGXAccelerator` fallback, Metal | System RAM measured; Unified Memory + 75% Metal wired cap (`estimated`) | `diskutil` + `mount`/`ioreg` NVMe fallback; `pmset` battery + thermal pressure; `kern.hv_vmm_present` VM | **Verified on real Apple M1 8 GB hardware** |
+| **macOS Intel (x86_64)** | `machdep.cpu.features` / `leaf7_features` (`AVX`, `AVX2`, `AVX512F`, `FMA`) | Discrete AMD + Intel iGPU (e.g., HD 530) via `SPDisplaysDataType` | `psutil` RAM + `spdisplays_vram` / `spdisplays_vram_shared` | `diskutil`, `pmset`, `kern.hv_vmm_present` | Simulated (`tests/test_cross_platform_hardware_full.py`) |
+| **Linux x86_64 / ARM64** | `/proc/cpuinfo` (`AVX`, `AVX2`, `AVX512F`, `FMA`, `NEON`, `DOTPROD`, `FP16`, `BF16`, `I8MM`) | NVIDIA `nvidia-smi`, AMD `rocm-smi --json`, Intel iGPU `lspci` (HD 530/UHD/Iris/Arc), `vulkaninfo` | `psutil` RAM + CUDA/ROCm measured VRAM | `df` + `lsblk`, `psutil` battery/temps, sysfs `power_now`, `systemd-detect-virt` / DMI / container | Simulated (`tests/test_cross_platform_hardware_full.py`, `test_hardware.py`) |
+| **Windows x64 / ARM64** | `Win32_Processor` CIM (Intel/AMD/ARM) | `nvidia-smi` CUDA + `Win32_VideoController` CIM (Intel HD 530 / AMD / NVIDIA) + `vulkaninfo` | `psutil` RAM + CUDA/CIM VRAM | `Get-PhysicalDisk` (NVMe/SSD/HDD), `psutil` battery, `Win32_ComputerSystem` VM check | Simulated (`tests/test_cross_platform_hardware_full.py`, `test_hardware.py`) |
+| **VMs & Containers** | Inherited guest CPU/ISA | Passthrough GPU when exposed | Guest RAM | `VirtualizationInfo` (`is_virtual_machine`, `is_container`, `hypervisor`) | Simulated + real macOS `kern.hv_vmm_present` |
+
+> **Honesty Guarantee:** Linux and Windows adapters are marked as **simulated** until executed on physical Linux and Windows CI/bare-metal hosts. Unavailable sensors (e.g., CPU die temp and wattage on non-root macOS) remain `None` and are listed in `unavailable_metrics`.
