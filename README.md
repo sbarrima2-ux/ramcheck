@@ -4,6 +4,10 @@ RAMCheck is a Python hardware checker for people who want to run local models on
 
 I built it as a high school coding project after wondering why model recommendations often ignore the computer someone actually owns. Most of the project is systems programming, testing, hardware detection, and careful calculations. A small part focuses on local AI model compatibility.
 
+**[▶ Watch RAMCheck in 60 seconds](https://raw.githubusercontent.com/sbarrima2-ux/ramcheck/main/media/overview.mp4)** · [Download MP4](https://github.com/sbarrima2-ux/ramcheck/raw/refs/heads/main/media/overview.mp4)
+
+[![Play the narrated one-minute RAMCheck walkthrough](media/overview.jpg)](https://raw.githubusercontent.com/sbarrima2-ux/ramcheck/main/media/overview.mp4)
+
 ## What it does
 
 - Detects CPU, RAM, GPU, storage, battery, and available acceleration
